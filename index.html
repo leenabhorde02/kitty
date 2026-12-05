@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gotham: The Love Mission 🦇</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-glow"></div>
+    <div id="loveEffects"></div>
+    <div class="stars">✦　·　✧　·　✦　·　✧</div>
+
+    <main class="container">
+
+        <!-- SCREEN 1: GOTHAM WELCOME -->
+        <section id="welcome" class="screen active gotham">
+            <div class="bat-symbol">🦇</div>
+            <p class="eyebrow">GOTHAM CITY • CLASSIFIED</p>
+            <h1>HEY, MY BATMAN!</h1>
+            <p class="subtitle">Tonight, Gotham has a special surprise for you...</p>
+            <button onclick="startMission()">ENTER GOTHAM 🖤</button>
+        </section>
+
+        <!-- SCREEN 2: SECRET MISSION -->
+        <section id="mission" class="screen gotham">
+            <p class="eyebrow">⚠ TOP SECRET MESSAGE ⚠</p>
+            <h1>MISSION ALERT</h1>
+
+            <div class="mission-card">
+                <div class="file-icon">📁</div>
+                <h2>MISSION NO. 143</h2>
+                <p>Find the girl who secretly stole Batman's heart.</p>
+                <p class="classified">STATUS: WAITING FOR YOU...</p>
+            </div>
+
+            <button onclick="startStory()">ACCEPT MISSION ❤️</button>
+        </section>
+
+        <!-- SCREEN 3: KITTY WALKS IN -->
+        <section id="story" class="screen gotham">
+            <p class="eyebrow">A LITTLE VISITOR IS COMING...</p>
+            <h1>WHO'S THAT?</h1>
+
+            <div class="stage">
+                <div class="moon"></div>
+                <div class="city"></div>
+
+                <img src="imgs/batman.jpg" id="batman" alt="Batman">
+                <img src="imgs/kitu.png" id="kitty" alt="Hello Kitty">
+
+                <div id="sparkles">✨ 💗 ✨</div>
+            </div>
+
+            <p id="storyText">Someone is on her way to meet you...</p>
+
+            <button id="meetButton" class="hidden" onclick="revealLove()">
+                WHO IS SHE? 🎀
+            </button>
+        </section>
+
+        <!-- SCREEN 4: LOVE REVEAL -->
+        <section id="reveal" class="screen love-world">
+            <p class="eyebrow">MISSION COMPLETED 💗</p>
+            <div class="kitty-heart">🎀 💗 🎀</div>
+
+            <h1>FOUND YOUR ANSWER!</h1>
+            <h2>IT'S YOUR Vaishuu KITTY!</h2>
+
+            <p class="love-message">
+                Even the darkest Gotham becomes beautiful
+                when you're in my world.
+            </p>
+
+            <h2 class="special">I LOVE YOU, KETUUU BATMAN! 🦇</h2>
+
+            <button onclick="openLetter()">READ YOUR SECRET LETTER 💌</button>
+        </section>
+
+        <!-- SCREEN 5: LOVE LETTER -->
+        <section id="letter" class="screen love-world">
+            <div class="envelope">💌</div>
+
+            <div class="letter">
+                <p class="eyebrow">A MESSAGE FROM YOUR KITTY</p>
+                <h1>Dear Batman 🦇</h1>
+
+                <p>
+                    You know what makes my world special?
+                    It's you.
+                    <br><br>
+                    Even if the whole world is dark,
+                    you will always be my favourite light.
+                    <br><br>
+                    I don't need a superhero because
+                    I already have my Batman.
+                    <br><br>
+                    Sending you lots of love and hugs!
+                    🎀💗
+                </p>
+
+                <h2>Forever your  Vaishuuu Kitty ❤️</h2>
+            </div>
+
+            <button onclick="finalSurprise()">ONE LAST SURPRISE ✨</button>
+        </section>
+
+        <!-- SCREEN 6: FINAL -->
+        <section id="final" class="screen love-world">
+            <div class="final-symbol">🦇💗🎀</div>
+
+            <h1>MY FAVOURITE SUPERHERO</h1>
+            <h2>MY FAVOURITE PERSON</h2>
+
+            <p class="love-message">
+                Gotham has Batman...
+                But my heart has YOU.
+            </p>
+
+            <p class="final-text">LOVE YOU FOREVER, KETUUU! 💗</p>
+
+            <button onclick="location.reload()">REPLAY OUR STORY 💕</button>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

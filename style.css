@@ -1,0 +1,446 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: #080812;
+    color: white;
+    overflow-x: hidden;
+    transition: background 2s ease;
+}
+
+body.pink-mode {
+    background: #180d20;
+}
+
+.background-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    background: #a72b8b;
+    filter: blur(150px);
+    opacity: .22;
+    top: 10%;
+    left: 35%;
+    pointer-events: none;
+}
+
+.stars {
+    position: fixed;
+    top: 5%;
+    width: 100%;
+    text-align: center;
+    color: #ff9bcf;
+    font-size: 25px;
+    opacity: .6;
+    pointer-events: none;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    max-width: 750px;
+    min-height: 560px;
+    padding: 40px 25px;
+    border-radius: 25px;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 22px;
+    animation: appear 1s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.screen.active {
+    display: flex;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* GOTHAM */
+
+.gotham {
+    background:
+        radial-gradient(circle at top, #33234f, transparent 55%),
+        linear-gradient(145deg, #080812, #171329, #090812);
+    border: 1px solid #79518f;
+    box-shadow: 0 0 40px #a34bba33;
+}
+
+.bat-symbol {
+    font-size: 80px;
+    color: #ff83c5;
+    text-shadow: 0 0 30px #ff4fa7;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff4fa7; }
+    to { text-shadow: 0 0 35px #ff4fa7; }
+}
+
+h1 {
+    font-size: clamp(28px, 5vw, 45px);
+    color: #ff8acb;
+    text-shadow: 0 0 15px #ff4fa766;
+}
+
+h2 {
+    font-size: clamp(21px, 4vw, 30px);
+    color: #ffd0e8;
+}
+
+.eyebrow {
+    color: #d7a5ff;
+    letter-spacing: 4px;
+    font-size: 11px;
+}
+
+.subtitle {
+    color: #ded7ec;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+button {
+    padding: 14px 25px;
+    border: 1px solid #ff9bce;
+    border-radius: 30px;
+    background: linear-gradient(120deg, #ff4fa7, #a947d8);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff4fa755;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 30px #ff4fa7;
+}
+
+/* MISSION */
+
+.mission-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 30px 20px;
+    background: #100e20;
+    border: 1px dashed #ff81c5;
+    border-radius: 18px;
+    line-height: 1.8;
+    color: #e8d9f1;
+}
+
+.file-icon {
+    font-size: 45px;
+}
+
+.mission-card h2 {
+    color: #ff94cd;
+    margin: 10px 0;
+}
+
+.classified {
+    color: #ff72b9;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 15px;
+}
+
+/* GOTHAM STAGE */
+
+.stage {
+    position: relative;
+    width: 100%;
+    max-width: 570px;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 2px solid #8b6bb3;
+    background: linear-gradient(#100d26, #28203f);
+    box-shadow: 0 0 25px #a45cff44;
+}
+
+.moon {
+    position: absolute;
+    top: 25px;
+    right: 80px;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #ffe4f4;
+    box-shadow: 0 0 35px #ffb5dc;
+}
+
+.city {
+    position: absolute;
+    bottom: 0;
+    height: 75px;
+    width: 100%;
+    background: repeating-linear-gradient(
+        90deg,
+        #090913 0px,
+        #090913 35px,
+        #211a36 36px,
+        #211a36 65px
+    );
+}
+
+/* CLEAR IMAGE CARDS */
+
+.stage img {
+    position: absolute;
+    bottom: 10px;
+    width: 38%;
+    height: 220px;
+    object-fit: contain;
+    mix-blend-mode: normal;
+    background: rgba(255, 240, 248, 0.9);
+    border-radius: 15px;
+    padding: 5px;
+    z-index: 3;
+    box-shadow: 0 0 18px rgba(255, 130, 195, 0.4);
+}
+
+#batman {
+    left: 5%;
+}
+
+#kitty {
+    right: 5%;
+}
+
+#kitty.walking {
+    animation: kittyWalk 3s ease-in-out forwards;
+}
+
+@keyframes kittyWalk {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-30px) translateY(-7px); }
+    50% { transform: translateX(-60px); }
+    75% { transform: translateX(-90px) translateY(-7px); }
+    100% { transform: translateX(-120px); }
+}
+
+#sparkles {
+    position: absolute;
+    display: none;
+    z-index: 5;
+    top: 15%;
+    left: 30%;
+    font-size: 30px;
+    animation: sparkle 1s infinite alternate;
+}
+
+@keyframes sparkle {
+    from { transform: translateY(5px) scale(.9); }
+    to { transform: translateY(-12px) scale(1.1); }
+}
+
+#storyText {
+    color: #ffc3e1;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.hidden {
+    display: none;
+}
+
+/* DARK + PINK LOVE WORLD */
+
+.love-world {
+    background:
+        radial-gradient(circle at top, #53234d, transparent 50%),
+        linear-gradient(145deg, #170e23, #35162f, #160d20);
+    border: 2px solid #ff8fc9;
+    box-shadow: 0 0 40px #ff55a944;
+    color: #ffe4f3;
+}
+
+.love-world h1 {
+    color: #ff91ca;
+    text-shadow: 0 0 20px #ff4fa766;
+}
+
+.love-world h2 {
+    color: #ffd1e9;
+}
+
+.kitty-heart {
+    font-size: 55px;
+    animation: glow 1.5s infinite alternate;
+}
+
+.love-message {
+    max-width: 500px;
+    font-size: 20px;
+    line-height: 1.7;
+    color: #ffe0f1;
+}
+
+.special {
+    color: #ff9dce !important;
+}
+
+.envelope {
+    font-size: 65px;
+    animation: heartbeat 1.5s infinite;
+}
+
+.letter {
+    background: linear-gradient(145deg, #fff0f8, #ffc8e3);
+    padding: 30px;
+    border-radius: 20px;
+    color: #76254f;
+    line-height: 1.8;
+    max-width: 500px;
+    box-shadow: 0 0 30px #ff80bf55;
+}
+
+.letter h1 {
+    color: #b82d78;
+    text-shadow: none;
+    margin: 15px 0;
+}
+
+.letter h2 {
+    color: #a52b70;
+    margin-top: 20px;
+}
+
+.letter .eyebrow {
+    color: #a52b70;
+}
+
+.final-symbol {
+    font-size: 65px;
+    animation: glow 1.5s infinite alternate;
+}
+
+.final-text {
+    font-size: 22px;
+    color: #ff9dce;
+    font-weight: bold;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+    .screen {
+        min-height: 500px;
+        padding: 30px 15px;
+    }
+
+    .stage {
+        height: 240px;
+    }
+
+    .stage img {
+        height: 175px;
+    }
+
+    @keyframes kittyWalk {
+        0% { transform: translateX(0); }
+        25% { transform: translateX(-20px) translateY(-5px); }
+        50% { transform: translateX(-40px); }
+        75% { transform: translateX(-60px) translateY(-5px); }
+        100% { transform: translateX(-80px); }
+    }
+}
+/* FLOATING HEARTS AND KISSES */
+
+#loveEffects {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.floating-love {
+    position: absolute;
+    bottom: -50px;
+    animation: floatLove linear forwards;
+    opacity: 0;
+    user-select: none;
+}
+
+@keyframes floatLove {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(0.5);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateY(-50vh) rotate(25deg) scale(1.2);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(-25deg) scale(0.8);
+        opacity: 0;
+    }
+}
+
+/* LITTLE POPPING HEARTS */
+
+.pop-heart {
+    position: absolute;
+    font-size: 24px;
+    pointer-events: none;
+    animation: heartPop 1.2s ease-out forwards;
+}
+
+@keyframes heartPop {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    40% {
+        transform: scale(1.5);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-80px) scale(0.5);
+        opacity: 0;
+    }
+}
